@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <radialGradient id="gSage" cx="80%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#84A98C" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#111A14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gPear" cx="18%" cy="78%" r="48%">
+      <stop offset="0%" stop-color="#C9DA64" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#111A14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#111A14"/>
+  <rect width="1200" height="630" fill="url(#gSage)"/>
+  <rect width="1200" height="630" fill="url(#gPear)"/>
+  <rect x="44" y="44" width="1112" height="542" rx="28" fill="#18251C" fill-opacity="0.55" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+  <rect x="108" y="132" width="76" height="76" rx="18" fill="#2D4735" stroke="#84A98C" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="168" cy="148" r="7" fill="#C9DA64"/>
+  <text x="144" y="180" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="30" fill="#F4F7F2">SC</text>
+  <text x="108" y="294" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="76" fill="#F4F7F2" letter-spacing="-2">Sujan Chaudhary</text>
+  <text x="108" y="362" font-family="system-ui, -apple-system, sans-serif" font-weight="500" font-size="32" fill="#DBE88E">Aspiring Software Developer · UI/UX Enthusiast</text>
+  <text x="108" y="424" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="25" fill="#B3C4B6">BSc CSIT Student · ASMT, Tribhuvan University · Kathmandu, Nepal</text>
+  <rect x="108" y="476" width="212" height="44" rx="22" fill="#203125" stroke="#84A98C" stroke-opacity="0.45"/>
+  <text x="214" y="505" text-anchor="middle" font-family="monospace" font-size="18" fill="#84A98C">Python · Django</text>
+  <rect x="336" y="476" width="212" height="44" rx="22" fill="#203125" stroke="#C9DA64" stroke-opacity="0.45"/>
+  <text x="442" y="505" text-anchor="middle" font-family="monospace" font-size="18" fill="#DBE88E">Best UI/UX '25</text>
+</svg>

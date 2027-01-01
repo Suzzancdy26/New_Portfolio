@@ -1,0 +1,88 @@
+{% load static %}
+<section id="about" class="section section--alt" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">
+        <span class="section-index">01</span>
+        {{ about.eyebrow }}
+      </span>
+      <h2 id="about-heading" class="section-title">{{ about.heading }}</h2>
+    </div>
+
+    <div class="about__grid">
+      <!-- Narrative & Interests -->
+      <div class="about__narrative reveal" data-delay="80">
+        {% for paragraph in about.paragraphs %}
+          <p class="about__text">{{ paragraph }}</p>
+        {% endfor %}
+
+        <div class="about__interests">
+          <h3 class="mini-heading">Core Interests</h3>
+          <ul class="pill-list" aria-label="Technical and creative interests">
+            {% for interest in about.interests %}
+              <li class="interest-pill">{{ interest }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Professional Profile Card -->
+      <aside class="profile-card reveal" data-delay="160" aria-label="Developer profile summary">
+        <div class="profile-card__top">
+          {% if profile.portrait_static_path %}
+            <div class="profile-card__avatar profile-card__avatar--photo">
+              <img
+                src="{% static profile.portrait_static_path %}?v=5"
+                alt="{{ profile.full_name }}"
+                loading="lazy"
+              >
+            </div>
+          {% else %}
+            <div class="profile-card__avatar" aria-hidden="true">{{ profile.initials }}</div>
+          {% endif %}
+          <div>
+            <h3 class="profile-card__name">{{ profile.full_name }}</h3>
+            <p class="profile-card__role">{{ profile.professional_title }}</p>
+          </div>
+        </div>
+
+        <dl class="profile-card__details">
+          {% for item in about.highlights %}
+            <div class="profile-card__row">
+              <dt>{{ item.label }}</dt>
+              <dd>{{ item.value }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+
+        <div class="profile-card__cta">
+          <a href="#contact" class="btn btn--pear btn--full btn--sm">Start a Conversation</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Journey Timeline -->
+    <div class="journey">
+      <div class="journey__header reveal">
+        <h3 class="subsection-title">Academic &amp; Milestone Journey</h3>
+      </div>
+
+      <ol class="timeline">
+        {% for item in about.timeline %}
+          <li class="timeline__item timeline__item--{{ item.accent }} reveal" data-delay="{{ forloop.counter0 }}00">
+            <div class="timeline__marker" aria-hidden="true"></div>
+            <div class="timeline__card">
+              <div class="timeline__meta">
+                <span class="timeline__tag">{{ item.tag }}</span>
+                <span class="timeline__status {% if item.accent == 'pear' %}is-pear{% endif %}">{{ item.status }}</span>
+              </div>
+              <h4 class="timeline__title">{{ item.title }}</h4>
+              <p class="timeline__subtitle">{{ item.subtitle }}</p>
+              <p class="timeline__desc">{{ item.description }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

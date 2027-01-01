@@ -1,0 +1,63 @@
+<section id="achievements" class="section" aria-labelledby="achievements-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">
+        <span class="section-index">04</span>
+        Recognition
+      </span>
+      <h2 id="achievements-heading" class="section-title">Achievements &amp; Experiences</h2>
+      <p class="section-subtitle">
+        Milestones from hackathons, design challenges, and foundational AI learning.
+      </p>
+    </div>
+
+    <div class="achievements-grid">
+      {% for item in achievements %}
+        <article
+          class="achievement-card {% if item.featured %}achievement-card--featured{% endif %} reveal"
+          data-delay="{{ forloop.counter0 }}00"
+        >
+          <div class="achievement-card__top">
+            <div class="achievement-card__icon {% if item.featured %}is-pear{% endif %}" aria-hidden="true">
+              {% if item.icon == 'award' %}
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              {% elif item.icon == 'zap' %}
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              {% else %}
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                </svg>
+              {% endif %}
+            </div>
+            <div class="achievement-card__badges">
+              <span class="badge {% if item.featured %}badge--pear{% endif %}">{{ item.badge }}</span>
+              <span class="badge badge--subtle">{{ item.year }}</span>
+            </div>
+          </div>
+
+          <div class="achievement-card__content">
+            <h3 class="achievement-card__title">{{ item.title }}</h3>
+            <p class="achievement-card__org">{{ item.organization }}</p>
+            <p class="achievement-card__desc">{{ item.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <!-- Factual Snapshot Strip (Zero Invented Metrics) -->
+    <div class="snapshot-strip reveal" data-delay="180" aria-label="Portfolio factual highlights">
+      {% for stat in factual_snapshot %}
+        <div class="snapshot-item">
+          <span class="snapshot-item__value">{{ stat.value }}</span>
+          <span class="snapshot-item__label">{{ stat.label }}</span>
+          <span class="snapshot-item__detail">{{ stat.detail }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

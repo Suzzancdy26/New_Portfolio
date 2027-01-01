@@ -1,0 +1,153 @@
+<section id="projects" class="section section--alt" aria-labelledby="projects-heading">
+  <div class="container">
+    <div class="section-header section-header--split reveal">
+      <div>
+        <span class="section-eyebrow">
+          <span class="section-index">03</span>
+          Selected Work
+        </span>
+        <h2 id="projects-heading" class="section-title">Things I've Built</h2>
+        <p class="section-subtitle">
+          Academic, utility, and algorithmic projects reflecting hands-on learning in
+          web development, Python programming, and artificial intelligence.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web">Web</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="python">Python</button>
+        <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI</button>
+      </div>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
+      {% for project in projects %}
+        <article
+          class="project-card reveal"
+          data-category="{{ project.category }}"
+          data-delay="{{ forloop.counter0 }}00"
+        >
+          <!-- Bespoke CSS/SVG Visual Preview -->
+          <div class="project-visual project-visual--{{ project.visual_type }}" aria-hidden="true">
+            <span class="project-visual__num">{{ project.number }}</span>
+            {% if project.visual_type == 'planner' %}
+              <div class="mock-planner">
+                <div class="mock-planner__top">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mock-planner__cols">
+                  <div class="mock-col">
+                    <div class="mock-bar mock-bar--pear"></div>
+                    <div class="mock-bar"></div>
+                    <div class="mock-bar mock-bar--short"></div>
+                  </div>
+                  <div class="mock-col">
+                    <div class="mock-bar mock-bar--sage"></div>
+                    <div class="mock-bar"></div>
+                    <div class="mock-bar mock-bar--short"></div>
+                  </div>
+                </div>
+              </div>
+            {% elif project.visual_type == 'bank' %}
+              <div class="mock-bank">
+                <div class="mock-bank__chip"></div>
+                <div class="mock-bank__lines">
+                  <span></span><span></span>
+                </div>
+                <div class="mock-bank__ledger">
+                  <div><b>+</b><i></i></div>
+                  <div><b class="is-pear">−</b><i></i></div>
+                  <div><b>+</b><i></i></div>
+                </div>
+              </div>
+            {% elif project.visual_type == 'calculator' %}
+              <div class="mock-calc">
+                <div class="mock-calc__screen">42.5</div>
+                <div class="mock-calc__keys">
+                  <span></span><span></span><span></span><span class="is-pear">÷</span>
+                  <span></span><span></span><span></span><span class="is-pear">×</span>
+                  <span></span><span></span><span></span><span class="is-sage">=</span>
+                </div>
+              </div>
+            {% else %}
+              <svg class="mock-graph" viewBox="0 0 220 120" fill="none">
+                <line x1="110" y1="22" x2="62" y2="62" stroke="#84A98C" stroke-opacity="0.55" stroke-width="2"/>
+                <line x1="110" y1="22" x2="158" y2="62" stroke="#84A98C" stroke-opacity="0.55" stroke-width="2"/>
+                <line x1="62" y1="62" x2="34" y2="100" stroke="#B3C4B6" stroke-opacity="0.35" stroke-width="1.8"/>
+                <line x1="62" y1="62" x2="90" y2="100" stroke="#C9DA64" stroke-opacity="0.8" stroke-width="2.2"/>
+                <line x1="158" y1="62" x2="132" y2="100" stroke="#B3C4B6" stroke-opacity="0.35" stroke-width="1.8"/>
+                <line x1="158" y1="62" x2="186" y2="100" stroke="#B3C4B6" stroke-opacity="0.35" stroke-width="1.8"/>
+                <circle cx="110" cy="22" r="11" fill="#2D4735" stroke="#84A98C" stroke-width="2.2"/>
+                <circle cx="62" cy="62" r="9" fill="#2D4735" stroke="#C9DA64" stroke-width="2.2"/>
+                <circle cx="158" cy="62" r="9" fill="#2D4735" stroke="#84A98C" stroke-width="2"/>
+                <circle cx="34" cy="100" r="7" fill="#203125" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <circle cx="90" cy="100" r="8" fill="#C9DA64"/>
+                <circle cx="132" cy="100" r="7" fill="#203125" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <circle cx="186" cy="100" r="7" fill="#203125" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <text x="110" y="26" text-anchor="middle" fill="#F4F7F2" font-family="monospace" font-size="9">S</text>
+                <text x="90" y="103" text-anchor="middle" fill="#111A14" font-family="monospace" font-weight="700" font-size="8">G</text>
+              </svg>
+            {% endif %}
+          </div>
+
+          <div class="project-card__body">
+            <span class="project-card__cat">{{ project.category_label }}</span>
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__desc">{{ project.short_description }}</p>
+
+            <div class="tech-tags">
+              {% for tech in project.technologies %}
+                <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="project-card__actions">
+              <button
+                type="button"
+                class="btn btn--sm btn--pear js-open-project"
+                data-project-slug="{{ project.slug }}"
+                data-project-number="{{ project.number }}"
+                data-project-title="{{ project.title }}"
+                data-project-category="{{ project.category_label }}"
+                data-project-desc="{{ project.detailed_description }}"
+                data-project-tech="{{ project.technologies|join:'|' }}"
+                data-project-highlights="{{ project.highlights|join:'|' }}"
+                data-project-live="{{ project.live_url|default:'' }}"
+                data-project-github="{{ project.github_url|default:'' }}"
+              >
+                <span>View Project</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </button>
+
+              {% if project.github_url %}
+                <a href="{{ project.github_url }}" class="btn btn--sm btn--ghost" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              {% else %}
+                <button
+                  type="button"
+                  class="btn btn--sm btn--ghost btn--placeholder"
+                  data-placeholder-msg="GitHub link for {{ project.title }} is not added yet — update portfolio/data.py when published."
+                >
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                  <span>GitHub</span>
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <p class="projects-empty" id="projects-empty" hidden>No projects match this filter yet.</p>
+  </div>
+</section>

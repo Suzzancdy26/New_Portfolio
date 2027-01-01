@@ -1,0 +1,152 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ profile.seo.title }}{% endblock %}</title>
+  <meta name="description" content="{{ profile.seo.description }}">
+  <meta name="keywords" content="{{ profile.seo.keywords }}">
+  <meta name="author" content="{{ profile.full_name }}">
+  <meta name="theme-color" content="#111A14" id="meta-theme-color">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sujan-theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F3F6EE' : '#111A14');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ profile.seo.title }}">
+  <meta property="og:description" content="{{ profile.seo.description }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/og-preview.svg' %}">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ profile.seo.title }}">
+  <meta name="twitter:description" content="{{ profile.seo.description }}">
+  <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/og-preview.svg' %}">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/images/favicon.svg' %}?v=2">
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Main Design System -->
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}?v=5">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle Ambient Background Layers -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb ambient-orb--sage"></div>
+    <div class="ambient-orb ambient-orb--pear"></div>
+  </div>
+
+  {% include 'portfolio/partials/_navbar.html' %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include 'portfolio/partials/_footer.html' %}
+
+  <!-- Interactive Project Detail Modal -->
+  <div
+    class="modal-backdrop"
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <button
+        type="button"
+        class="modal-close"
+        id="modal-close-btn"
+        aria-label="Close project details"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="modal-meta">
+        <span class="modal-number" id="modal-project-number">01</span>
+        <span class="modal-category" id="modal-project-category">Category</span>
+      </div>
+      <h3 class="modal-title" id="modal-project-title">Project Title</h3>
+      <p class="modal-description" id="modal-project-description"></p>
+
+      <div class="modal-section">
+        <h4 class="modal-subheading">Key Highlights</h4>
+        <ul class="modal-highlights" id="modal-project-highlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4 class="modal-subheading">Technologies</h4>
+        <div class="tech-tags" id="modal-project-tech"></div>
+      </div>
+
+      <div class="modal-note" id="modal-project-note">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <span id="modal-note-text">Live demo and repository links are placeholders — update them inside portfolio/data.py when published.</span>
+      </div>
+
+      <div class="modal-actions" id="modal-project-actions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span class="toast-text" id="toast-text"></span>
+  </div>
+
+  <!-- Back to Top Button with Scroll Progress Ring -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="back-to-top"
+    aria-label="Scroll back to top"
+  >
+    <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="progress-ring__bg" cx="24" cy="24" r="21"></circle>
+      <circle class="progress-ring__circle" cx="24" cy="24" r="21"></circle>
+    </svg>
+    <svg class="back-to-top__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="{% static 'portfolio/js/script.js' %}?v=3" defer></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

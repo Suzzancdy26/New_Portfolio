@@ -1,0 +1,44 @@
+<section id="education" class="section section--alt" aria-labelledby="education-heading">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">
+        <span class="section-index">05</span>
+        Academic Background
+      </span>
+      <h2 id="education-heading" class="section-title">Education</h2>
+    </div>
+
+    <div class="edu-timeline">
+      {% for edu in education_list %}
+        <article class="edu-card {% if edu.is_current %}edu-card--current{% endif %} reveal" data-delay="{{ forloop.counter0 }}20">
+          <div class="edu-card__marker" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+
+          <div class="edu-card__body">
+            <div class="edu-card__meta">
+              <span class="badge {% if edu.is_current %}badge--pear{% endif %}">{{ edu.status }}</span>
+              <span class="edu-card__period">{{ edu.period }}</span>
+            </div>
+
+            <h3 class="edu-card__degree">{{ edu.degree }}</h3>
+            <p class="edu-card__institution">
+              {{ edu.institution }}{% if edu.university %} · <span>{{ edu.university }}</span>{% endif %}
+            </p>
+            <p class="edu-card__location">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              {{ edu.location }}
+            </p>
+            <p class="edu-card__desc">{{ edu.description }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
